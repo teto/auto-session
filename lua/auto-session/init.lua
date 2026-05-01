@@ -84,6 +84,12 @@ end
 local function enabled_for_command_line_argv(is_save)
   is_save = is_save or false
 
+  -- for some reason by default I see {nvim, --embed } as argv
+  if #vim.v.argv > 2 then 
+        Lib.logger.debug("arguments were passed to neovim: dont restore session")
+      return false
+  end
+
   -- If no args (or launch_argv has been unset, allow restoring/saving)
   if not launch_argv then
     Lib.logger.debug("launch_argv is nil, saving/restoring enabled")
